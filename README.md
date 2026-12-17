@@ -6,12 +6,6 @@ SPPU SmartPrep AI helps students analyze previous-year questions, identify high-
 
 ![Home](frontend/public/images/home.png)
 
-## Demo
-
-[![Watch the SmartPrep AI demo](frontend/public/images/Dashboard.png)](frontend/public/SmartPrep_AI.mp4)
-
-> Click the image to watch the complete product walkthrough.
-
 ## Key Features
 
 - **PYQ Intelligence:** Analyze 2022–2025 question papers and identify recurring topics.
