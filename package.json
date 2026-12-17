@@ -6,7 +6,7 @@
   },
   "scripts": {
     "build": "npm install",
-    "start": "npm --prefix backend start"
+    "start": "node backend/dist/server.js"
   },
   "dependencies": {
     "bcryptjs": "3.0.3",
