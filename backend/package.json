@@ -1,0 +1,24 @@
+{
+  "name": "sppu-smartprep-backend",
+  "version": "3.0.0",
+  "private": true,
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "cors": "2.8.6",
+    "dotenv": "16.6.1",
+    "express": "4.22.3",
+    "jsonwebtoken": "9.0.3",
+    "mongoose": "8.24.6",
+    "razorpay": "2.9.8",
+    "redis": "4.7.1",
+    "sppu-smartprep-ai": "file:..",
+    "zod": "3.25.76"
+  }
+}
