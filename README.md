@@ -4,9 +4,9 @@
 
 SPPU SmartPrep AI helps students analyze previous-year questions, identify high-frequency topics, generate structured 8-mark answers, practice mock tests, explore the syllabus, and manage their exam preparation in one place.
 
-## Live Deployment
+## Live Demo
 
-- **Application:** [https://smartprep-ai-backend-gg68.onrender.com](https://smartprep-ai-backend-gg68.onrender.com)
+- **Application:** [https://smartprep-ai-frontend.onrender.com](https://smartprep-ai-frontend.onrender.com)
 - **API Health:** [https://smartprep-ai-backend-gg68.onrender.com/api/health](https://smartprep-ai-backend-gg68.onrender.com/api/health)
 
 ![Home](frontend/dist/images/home.png)
