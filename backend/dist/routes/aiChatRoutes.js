@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const aiChatController_1 = require("../controllers/aiChatController");
+const auth_1 = require("../middleware/auth");
+const usageLimitMiddleware_1 = require("../middleware/usageLimitMiddleware");
+const rateLimiter_1 = require("../middleware/rateLimiter");
+const router = (0, express_1.Router)();
+router.get("/telemetry", aiChatController_1.getAITelemetry);
+router.post("/stream", auth_1.protect, rateLimiter_1.aiRateLimiter, (0, usageLimitMiddleware_1.checkUsageLimit)("aiChat"), aiChatController_1.streamAIChat);
+router.post("/", auth_1.protect, rateLimiter_1.aiRateLimiter, (0, usageLimitMiddleware_1.checkUsageLimit)("aiChat"), aiChatController_1.handleAIChat);
+exports.default = router;

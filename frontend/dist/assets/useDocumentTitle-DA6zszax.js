@@ -1,0 +1,1 @@
+import{a as e}from"./rolldown-runtime-Cyuzqnbw.js";import{l as t}from"./vendor-charts-DqlmzvXX.js";var n=e(t(),1),r=(e,t=`SPPU SmartPrep AI`)=>{(0,n.useEffect)(()=>{let n=document.title;return document.title=e?`${e} • ${t}`:t,()=>{document.title=n}},[e,t])};export{r as t};

@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const paperController_1 = require("../controllers/paperController");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.get("/", paperController_1.getAllPapers);
+router.post("/upload", paperController_1.uploadPaper);
+router.post("/upload-pdf", paperController_1.uploadPdfPaper);
+router.get("/analysis/:subject", paperController_1.getTopicAnalysis);
+router.get("/:subject", paperController_1.getPapersBySubject);
+router.delete("/:id", auth_1.protect, paperController_1.deletePaper);
+exports.default = router;

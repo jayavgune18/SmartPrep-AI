@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const aiNotesController_1 = require("../controllers/aiNotesController");
+const auth_1 = require("../middleware/auth");
+const usageLimitMiddleware_1 = require("../middleware/usageLimitMiddleware");
+const rateLimiter_1 = require("../middleware/rateLimiter");
+const router = (0, express_1.Router)();
+router.get("/stream/:topic", auth_1.protect, rateLimiter_1.aiRateLimiter, (0, usageLimitMiddleware_1.checkUsageLimit)("aiNotes"), aiNotesController_1.streamAINotes);
+router.get("/:topic", auth_1.protect, rateLimiter_1.aiRateLimiter, (0, usageLimitMiddleware_1.checkUsageLimit)("aiNotes"), aiNotesController_1.generateAINotes);
+exports.default = router;

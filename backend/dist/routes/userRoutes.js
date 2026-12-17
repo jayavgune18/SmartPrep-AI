@@ -1,0 +1,18 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const userController_1 = require("../controllers/userController");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.use(auth_1.protect);
+router.get("/profile", userController_1.getProfile);
+router.put("/profile", userController_1.updateProfile);
+router.get("/storage", userController_1.getStorageStats);
+router.delete("/storage/cache", userController_1.clearStorageCache);
+router.post("/change-password", userController_1.changePassword);
+router.get("/sessions", userController_1.getSessions);
+router.delete("/sessions/:sessionId", userController_1.revokeSession);
+router.post("/sessions/revoke-others", userController_1.revokeAllOtherSessions);
+router.post("/disable", userController_1.disableAccount);
+router.delete("/account", userController_1.deleteAccount);
+exports.default = router;

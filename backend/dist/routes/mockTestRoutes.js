@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const mockTestController_1 = require("../controllers/mockTestController");
+const rateLimiter_1 = require("../middleware/rateLimiter");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.get("/", rateLimiter_1.mockTestRateLimiter, mockTestController_1.getMockTests);
+router.post("/generate", auth_1.protect, rateLimiter_1.aiRateLimiter, mockTestController_1.generateAIMockTest);
+exports.default = router;

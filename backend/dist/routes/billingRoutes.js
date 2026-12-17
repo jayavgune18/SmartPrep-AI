@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const billingController_1 = require("../controllers/billingController");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.get("/plans", billingController_1.getPlans);
+router.get("/subscription", auth_1.protect, billingController_1.getSubscriptionStatus);
+router.get("/invoices", auth_1.protect, billingController_1.getInvoices);
+router.post("/create-order", auth_1.protect, billingController_1.createRazorpayOrder);
+router.post("/verify-payment", auth_1.protect, billingController_1.verifyPayment);
+router.post("/change-plan", auth_1.protect, billingController_1.changePlan);
+router.post("/webhook", billingController_1.handleWebhook);
+exports.default = router;
